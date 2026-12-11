@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ghar Ka Khana — Tiffin Service, Brampton | Order on WhatsApp</title>
+<meta name="description" content="Sample TiffinLink storefront: weekly halal tiffin plans and home-style dishes in Brampton. Order in one tap on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#14532d; --green2:#1b6b3a; --cream:#fffaf0; --paper:#fffdf7;
+  --saffron:#e8930c; --saffron2:#f5b53f; --ink:#1c2419; --muted:#68705f;
+  --line:#eadfc8; --wa:#25d366; --wa-dark:#128c4a; --red:#c0392b;
+  --radius:18px; --shadow:0 10px 30px rgba(20,60,30,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:96px}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* sample banner */
+.sample-banner{background:var(--ink);color:#ffe9bd;font-size:13px;font-weight:600;text-align:center;padding:9px 44px 9px 16px;position:relative}
+.sample-banner button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#ffe9bd;font-size:18px;line-height:1;padding:6px}
+
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--green)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,40,20,.25),rgba(10,40,20,.82))}
+.hero-in{position:relative;z-index:1;padding:44px 16px 34px}
+.logo-row{display:flex;align-items:center;gap:14px}
+.logo{width:62px;height:62px;border-radius:18px;background:linear-gradient(145deg,var(--saffron2),var(--saffron));display:grid;place-items:center;font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:#fff;box-shadow:var(--shadow);flex:none}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(30px,6vw,52px);line-height:1.05}
+.hero .tag{margin-top:6px;font-size:clamp(14px,2.6vw,18px);color:#ffe9bd;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.badge.halal{background:var(--wa-dark);border-color:transparent}
+.areas{margin-top:14px;font-size:13px;color:#e7f2e4}
+.areas b{color:#fff}
+
+section{padding:30px 0 6px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-head h2{font-family:'Fraunces',serif;font-size:clamp(23px,4vw,32px);color:var(--green)}
+.sec-head p{color:var(--muted);font-size:14px;margin-top:4px;max-width:640px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.plan{background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);padding:20px;position:relative;transition:.15s;text-align:left;width:100%}
+.plan:hover{border-color:var(--saffron2)}
+.plan.selected{border-color:var(--green2);box-shadow:var(--shadow)}
+.plan .pop{position:absolute;top:-11px;right:16px;background:var(--saffron);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;padding:4px 10px;border-radius:999px}
+.plan h3{font-size:17px;color:var(--green)}
+.plan .price{font-family:'Fraunces',serif;font-size:34px;font-weight:700;margin:8px 0 2px}
+.plan .price small{font-size:14px;color:var(--muted);font-family:'Inter',sans-serif;font-weight:600}
+.plan .per{color:var(--muted);font-size:13px}
+.plan ul{list-style:none;margin:14px 0;font-size:13.5px;color:#3d4636;display:grid;gap:6px}
+.plan ul li::before{content:"✓ ";color:var(--green2);font-weight:800}
+.plan .pick{display:block;text-align:center;width:100%;padding:12px;border-radius:12px;border:0;font-weight:800;font-size:14.5px;background:#eef4e6;color:var(--green)}
+.plan.selected .pick{background:var(--green);color:#fff}
+
+/* filters */
+.filters{display:flex;gap:8px;margin:18px 0 4px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--paper);padding:8px 16px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--ink)}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.week-note{background:#fff3d9;border:1px dashed var(--saffron2);border-radius:14px;padding:12px 16px;font-size:13.5px;margin-top:14px;color:#6b4a08}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
+.dish{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.dish:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.dish .ph{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#f3e2bb,#d9e8cf)}
+.dish .ph img{width:100%;height:100%;object-fit:cover}
+.dish .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish h3{font-size:16px;display:flex;align-items:center;gap:8px}
+.dot{width:15px;height:15px;border:2px solid var(--green2);border-radius:4px;display:inline-grid;place-items:center;flex:none}
+.dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--green2)}
+.dot.nonveg{border-color:var(--red)} .dot.nonveg::after{background:var(--red)}
+.dish p{font-size:13px;color:var(--muted);line-height:1.45;flex:1}
+.dish .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.dish .price{font-weight:800;font-size:16.5px;color:var(--green)}
+.add-btn{background:var(--green);color:#fff;border:0;padding:10px 20px;border-radius:11px;font-weight:800;font-size:14px}
+.add-btn:hover{background:var(--green2)}
+.qty{display:flex;align-items:center;gap:2px;background:#eef4e6;border-radius:11px;padding:3px}
+.qty button{width:34px;height:34px;border:0;border-radius:8px;background:#fff;font-size:18px;font-weight:800;color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.qty span{min-width:30px;text-align:center;font-weight:800}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 10px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--saffron);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+.step h3{font-size:15.5px;color:var(--green);margin-bottom:5px}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+footer{margin-top:40px;background:var(--green);color:#dcead8;padding:28px 0 34px;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#fff}
+.powered{font-weight:700;color:#ffe9bd}
+
+/* sticky cart bar */
+.cart-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:720px;margin:0 auto;background:var(--green);color:#fff;border:0;border-radius:16px;padding:15px 20px;display:none;align-items:center;justify-content:space-between;box-shadow:0 14px 34px rgba(10,40,20,.35);font-size:15px;font-weight:700}
+.cart-bar.show{display:flex}
+.cart-bar .view{background:#fff;color:var(--green);padding:8px 16px;border-radius:10px;font-weight:800}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(15,25,15,.55);z-index:50;opacity:0;pointer-events:none;transition:.2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:51;left:0;right:0;bottom:0;max-height:92dvh;overflow-y:auto;background:var(--paper);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .25s ease;padding:8px 18px 26px}
+.drawer.open{transform:none}
+@media(min-width:760px){.drawer{left:auto;width:480px;top:0;bottom:0;max-height:none;border-radius:0}}
+.grab{width:44px;height:5px;border-radius:99px;background:#ddd2b8;margin:8px auto 14px}
+.drawer h2{font-family:'Fraunces',serif;color:var(--green);font-size:24px}
+.drawer .sub{color:var(--muted);font-size:13px;margin:3px 0 14px}
+.close-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px}
+.line-item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #f0e6cf}
+.line-item img{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none}
+.line-item .info{flex:1;min-width:0}
+.line-item .info b{font-size:14.5px;display:block}
+.line-item .info span{font-size:12.5px;color:var(--muted)}
+.line-item .amt{font-weight:800;font-size:14.5px;min-width:64px;text-align:right}
+.plan-line{background:#eef4e6;border-radius:14px;padding:13px 15px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan-line b{color:var(--green);font-size:14.5px}
+.plan-line button{background:none;border:0;color:var(--red);font-weight:700;font-size:12.5px}
+.totals{margin:14px 0;font-size:14.5px;display:grid;gap:7px}
+.totals .r{display:flex;justify-content:space-between;color:#3d4636}
+.totals .grand{font-size:17px;font-weight:800;color:var(--ink);border-top:1.5px solid var(--line);padding-top:10px}
+.empty{text-align:center;color:var(--muted);padding:26px 0;font-size:14.5px}
+
+form.checkout{display:grid;gap:12px;margin-top:16px}
+form.checkout label{font-size:13px;font-weight:700;color:var(--green);display:grid;gap:6px}
+form.checkout input,form.checkout textarea,form.checkout select{font:inherit;font-weight:500;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%}
+form.checkout input:focus,form.checkout textarea:focus{outline:2px solid var(--saffron2);border-color:transparent}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toggle button{padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:14px}
+.toggle button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.wa-btn{width:100%;padding:16px;border:0;border-radius:14px;background:var(--wa);color:#06351a;font-size:16.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(37,211,102,.35)}
+.wa-btn:hover{background:#1fc75c}
+.wa-btn svg{width:22px;height:22px;fill:#06351a}
+.form-note{font-size:12.5px;color:var(--muted);text-align:center}
+.err{color:var(--red);font-size:13px;font-weight:600;display:none}
+</style>
+</head>
+<body>
+
+<div class="sample-banner" id="sampleBanner">
+  Sample store — your tiffin business could look like this
+  <button aria-label="Dismiss" onclick="document.getElementById('sampleBanner').remove()">×</button>
+</div>
+
+<header class="hero">
+  <img class="bg" src="https://images.pexels.com/photos/33430559/pexels-photo-33430559.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Home-style thali with dal, curry and naan">
+  <div class="wrap hero-in">
+    <div class="logo-row">
+      <div class="logo">G</div>
+      <div>
+        <h1>Ghar Ka Khana</h1>
+        <div class="tag">Tiffin Service · Brampton — ghar jaisa khana, every day</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge halal">✓ 100% Halal</span>
+      <span class="badge">Fresh daily</span>
+      <span class="badge">Weekly plans</span>
+      <span class="badge">Delivery &amp; pickup</span>
+    </div>
+    <p class="areas">Delivering in <b>Brampton</b> · <b>Mississauga</b> · <b>Vaughan</b> · <b>Caledon</b> — order below, pay on delivery or e-transfer.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="plans">
+    <div class="sec-head">
+      <div>
+        <h2>Weekly tiffin plans</h2>
+        <p>Pick a plan, then add any extras you like. Pause or skip a week anytime on WhatsApp.</p>
+      </div>
+    </div>
+    <div class="plans" id="planGrid"></div>
+  </section>
+
+  <section id="menu">
+    <div class="sec-head">
+      <div>
+        <h2>This week's menu</h2>
+        <p>Home-style dishes, cooked fresh. Add items to your order — or just take a weekly plan.</p>
+      </div>
+    </div>
+    <div class="week-note">🔄 <b>Menu rotates weekly.</b> This week's dishes are below — next week brings new curries, daals and specials. Message us on WhatsApp for next week's menu.</div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="all">All dishes</button>
+      <button class="chip" data-filter="veg">🟢 Veg only</button>
+      <button class="chip" data-filter="nonveg">🔴 Non-veg</button>
+    </div>
+    <div class="menu" id="menuGrid"></div>
+  </section>
+
+  <section id="how">
+    <div class="sec-head"><div><h2>How it works</h2></div></div>
+    <div class="how">
+      <div class="step"><div class="n">1</div><h3>Choose your food</h3><p>Pick a weekly plan and add any extra dishes, rotis or desserts.</p></div>
+      <div class="step"><div class="n">2</div><h3>Order on WhatsApp</h3><p>One tap sends your full order to us on WhatsApp — no account, no app.</p></div>
+      <div class="step"><div class="n">3</div><h3>Fresh at your door</h3><p>We confirm on WhatsApp and deliver fresh, or keep it ready for pickup.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Ghar Ka Khana — Tiffin Service, Brampton</b><br>Sample storefront · Sample menu &amp; prices</div>
+    <div class="powered">Powered by TiffinLink</div>
+  </div>
+</footer>
+
+<button class="cart-bar" id="cartBar" onclick="openDrawer()">
+  <span id="cartBarText">0 items</span>
+  <span class="view">View order →</span>
+</button>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+  <div class="grab"></div>
+  <button class="close-x" onclick="closeDrawer()" aria-label="Close">×</button>
+  <h2>Your order</h2>
+  <p class="sub">Ghar Ka Khana · Brampton · Sample store</p>
+  <div id="drawerBody"></div>
+</aside>
+
+<script>
+/* ============================================================
+   TiffinLink sample storefront — Ghar Ka Khana (SAMPLE vendor)
+   In the real product each vendor gets their own link, menu,
+   prices and WhatsApp number from a vendor dashboard.
+   ============================================================ */
+const VENDOR = {
+  name: "Ghar Ka Khana — Tiffin Service, Brampton",
+  // PLACEHOLDER WhatsApp number for the sample store (555 = fictional).
+  // A real vendor's own number goes here.
+  whatsapp: "14165550123",
+  currency: "CAD",
+  deliveryFee: 4.99,
+  freeDeliveryOver: 60
+};
+
+const PLANS = [
+  { id:"plan5", name:"5 Meals / Week", meals:5, price:75, tag:null,
+    perks:["1 fresh meal, Mon–Fri","Dal + sabzi + roti/rice rotation","Free delivery in Brampton"] },
+  { id:"plan6", name:"6 Meals / Week", meals:6, price:88, tag:"MOST POPULAR",
+    perks:["1 fresh meal, Mon–Sat","2 non-veg days included","Free delivery in Brampton","Free raita with every meal"] },
+  { id:"plan7", name:"7 Meals / Week", meals:7, price:99, tag:"BEST VALUE",
+    perks:["1 fresh meal, every day","3 non-veg days included","Free delivery in Brampton","Free dessert on Fridays"] }
+];
+
+const MENU = [
+  { id:"biryani", name:"Chicken Biryani", price:14.99, veg:false, img:9609854,
+    desc:"Layered basmati, tender chicken, fried onions & mint. Served with raita." },
+  { id:"dal", name:"Dal Tadka", price:10.99, veg:true, img:33430562,
+    desc:"Yellow dal with ghee, garlic & red chilli tadka. Comfort in a bowl." },
+  { id:"sabzi", name:"Mix Sabzi", price:10.99, veg:true, img:5775684,
+    desc:"Seasonal vegetables in home-style masala — just like ammi makes." },
+  { id:"qorma", name:"Chicken Qorma", price:15.99, veg:false, img:437397,
+    desc:"Slow-cooked chicken in rich onion-yogurt gravy, whole spices." },
+  { id:"aloogobi", name:"Aloo Gobi", price:10.49, veg:true, img:36885716,
+    desc:"Potato & cauliflower with ginger, turmeric and fresh coriander." },
+  { id:"pulao", name:"Mutton Pulao", price:17.99, veg:false, img:5410401,
+    desc:"Fragrant yakhni rice with tender mutton pieces. Friday special." },
+  { id:"palak", name:"Palak Paneer", price:12.99, veg:true, img:29148133,
+    desc:"Creamy spinach with soft paneer cubes and a touch of cream." },
+  { id:"roti", name:"Roti Pack (6 pc)", price:4.99, veg:true, img:8148149,
+    desc:"Soft whole-wheat rotis, rolled and puffed fresh every morning." },
+  { id:"raita", name:"Mint Raita", price:3.99, veg:true, img:12737817,
+    desc:"Cool yogurt with mint & cucumber — biryani's best friend." },
+  { id:"gulab", name:"Gulab Jamun (4 pc)", price:6.99, veg:true, img:15014919,
+    desc:"Warm, syrup-soaked and soft. The perfect end to any meal." }
+];
+
+const imgUrl = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900`;
+const money = n => "$" + n.toFixed(2);
+
+let selectedPlan = null;          // plan id or null
+const cart = new Map();           // dish id -> qty
+let fulfilment = "delivery";      // "delivery" | "pickup"
+let activeFilter = "all";
+
+/* ---------- plans ---------- */
+function renderPlans(){
+  document.getElementById("planGrid").innerHTML = PLANS.map(p => `
+    <button class="plan ${selectedPlan===p.id?'selected':''}" onclick="togglePlan('${p.id}')" aria-pressed="${selectedPlan===p.id}">
+      ${p.tag?`<span class="pop">${p.tag}</span>`:""}
+      <h3>${p.name}</h3>
+      <div class="price">$${p.price}<small> / week</small></div>
+      <div class="per">≈ ${money(p.price/p.meals)} per meal</div>
+      <ul>${p.perks.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <span class="pick">${selectedPlan===p.id?"✓ Plan added — tap to remove":"Choose this plan"}</span>
+    </button>`).join("");
+}
+function togglePlan(id){
+  selectedPlan = (selectedPlan===id) ? null : id;
+  renderPlans(); updateBar(); renderDrawer();
+}
+
+/* ---------- menu ---------- */
+function qtyControl(id){
+  const q = cart.get(id) || 0;
+  if(q===0) return `<button class="add-btn" onclick="changeQty('${id}',1)">ADD +</button>`;
+  return `<div class="qty">
+      <button onclick="changeQty('${id}',-1)" aria-label="Remove one">−</button>
+      <span>${q}</span>
+      <button onclick="changeQty('${id}',1)" aria-label="Add one">+</button>
+    </div>`;
+}
+function renderMenu(){
+  const items = MENU.filter(d => activeFilter==="all" || (activeFilter==="veg") === d.veg);
+  document.getElementById("menuGrid").innerHTML = items.map(d => `
+    <article class="dish">
+      <div class="ph"><img loading="lazy" src="${imgUrl(d.img)}" alt="${d.name}"></div>
+      <div class="body">
+        <h3><span class="dot ${d.veg?'':'nonveg'}" title="${d.veg?'Vegetarian':'Non-vegetarian'}"></span>${d.name}</h3>
+        <p>${d.desc}</p>
+        <div class="row"><span class="price">${money(d.price)}</span><span id="qc-${d.id}">${qtyControl(d.id)}</span></div>
+      </div>
+    </article>`).join("");
+}
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest("[data-filter]"); if(!btn) return;
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll("#filters .chip").forEach(c => c.classList.toggle("active", c===btn));
+  renderMenu();
+});
+
+/* ---------- cart math ---------- */
+function changeQty(id, delta){
+  const q = (cart.get(id)||0) + delta;
+  if(q<=0) cart.delete(id); else cart.set(id, q);
+  const el = document.getElementById("qc-"+id);
+  if(el) el.innerHTML = qtyControl(id);
+  updateBar(); renderDrawer();
+}
+function totals(){
+  let items=0, subtotal=0;
+  for(const [id,q] of cart){
+    const d = MENU.find(m=>m.id===id);
+    items += q; subtotal += d.price*q;
+  }
+  const plan = PLANS.find(p=>p.id===selectedPlan) || null;
+  if(plan){ items += 1; subtotal += plan.price; }
+  const delivery = (fulfilment==="delivery" && subtotal>0 && subtotal < VENDOR.freeDeliveryOver)
+    ? VENDOR.deliveryFee : 0;
+  return { items, subtotal, delivery, total: subtotal + delivery, plan };
+}
+function updateBar(){
+  const t = totals();
+  const bar = document.getElementById("cartBar");
+  bar.classList.toggle("show", t.items>0);
+  document.getElementById("cartBarText").textContent =
+    `${t.items} item${t.items===1?"":"s"} · ${money(t.subtotal)}`;
+}
+
+/* ---------- drawer / checkout ---------- */
+function openDrawer(){
+  renderDrawer();
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeDrawer(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function setFulfilment(f){
+  fulfilment = f; renderDrawer();
+}
+function renderDrawer(){
+  const t = totals();
+  const body = document.getElementById("drawerBody");
+  if(t.items===0){
+    body.innerHTML = `<div class="empty">Your order is empty.<br>Pick a weekly plan or add some dishes to get started.</div>`;
+    return;
+  }
+  // preserve typed form values across re-renders
+  const keep = {};
+  ["f-name","f-phone","f-address","f-date","f-notes"].forEach(id=>{
+    const el=document.getElementById(id); if(el) keep[id]=el.value;
+  });
+
+  const lines = [...cart.entries()].map(([id,q])=>{
+    const d = MENU.find(m=>m.id===id);
+    return `<div class="line-item">
+      <img src="${imgUrl(d.img)}" alt="${d.name}">
+      <div class="info"><b>${d.name}</b><span>${money(d.price)} each</span></div>
+      <div class="qty">
+        <button onclick="changeQty('${id}',-1)">−</button><span>${q}</span>
+        <button onclick="changeQty('${id}',1)">+</button>
+      </div>
+      <div class="amt">${money(d.price*q)}</div>
+    </div>`;
+  }).join("");
+
+  const planLine = t.plan ? `<div class="plan-line">
+      <div><b>📦 ${t.plan.name}</b><br><span style="font-size:12.5px;color:var(--muted)">${money(t.plan.price)} / week · starts on your chosen date</span></div>
+      <button onclick="togglePlan('${t.plan.id}')">Remove</button>
+    </div>` : "";
+
+  body.innerHTML = `
+    ${planLine}${lines}
+    <div class="totals">
+      <div class="r"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+      <div class="r"><span>${fulfilment==="delivery"?"Delivery":"Pickup"}</span>
+        <span>${fulfilment==="pickup" ? "Free" : (t.delivery===0 ? "FREE 🎉" : money(t.delivery))}</span></div>
+      ${fulfilment==="delivery" && t.delivery>0 ? `<div class="r" style="font-size:12.5px;color:var(--muted)"><span>Add ${money(VENDOR.freeDeliveryOver - t.subtotal)} more for free delivery</span></div>`:""}
+      <div class="r grand"><span>Total (${VENDOR.currency})</span><span>${money(t.total)}</span></div>
+    </div>
+
+    <form class="checkout" onsubmit="return placeOrder(event)">
+      <div class="toggle">
+        <button type="button" class="${fulfilment==='delivery'?'active':''}" onclick="setFulfilment('delivery')">🚴 Delivery</button>
+        <button type="button" class="${fulfilment==='pickup'?'active':''}" onclick="setFulfilment('pickup')">🏠 Pickup</button>
+      </div>
+      <label>Your name <input id="f-name" autocomplete="name" placeholder="e.g. Ahmed Khan"></label>
+      <label>Phone / WhatsApp <input id="f-phone" type="tel" autocomplete="tel" placeholder="e.g. 416-555-0123"></label>
+      ${fulfilment==="delivery" ? `<label>Delivery address <input id="f-address" autocomplete="street-address" placeholder="Street, unit, city"></label>` : ""}
+      <label>${t.plan ? "Plan start date" : "Preferred date"} <input id="f-date" type="date"></label>
+      <label>Notes (optional) <textarea id="f-notes" rows="2" placeholder="Less spicy, no coriander, deliver after 6pm…"></textarea></label>
+      <div class="err" id="formErr"></div>
+      <button class="wa-btn" type="submit">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+        Order on WhatsApp · ${money(t.total)}
+      </button>
+      <p class="form-note">Opens WhatsApp with your order ready to send. Pay on delivery or by e-transfer.</p>
+    </form>`;
+
+  Object.entries(keep).forEach(([id,v])=>{ const el=document.getElementById(id); if(el) el.value=v; });
+}
+
+/* ---------- WhatsApp order message ---------- */
+function buildOrderMessage(cust){
+  const t = totals();
+  const L = [];
+  L.push(`Assalamualaikum! I'd like to order from *${VENDOR.name}*.`);
+  L.push("");
+  if(t.plan){
+    L.push(`*Weekly Plan:* ${t.plan.name} — ${money(t.plan.price)}/week`);
+  }
+  if(cart.size){
+    L.push("*Items:*");
+    for(const [id,q] of cart){
+      const d = MENU.find(m=>m.id===id);
+      L.push(`• ${d.name} x${q} — ${money(d.price*q)}`);
+    }
+  }
+  L.push("");
+  L.push(`Subtotal: ${money(t.subtotal)}`);
+  L.push(fulfilment==="delivery"
+    ? `Delivery: ${t.delivery===0 ? "FREE" : money(t.delivery)}`
+    : `Pickup: Free`);
+  L.push(`*Total: ${money(t.total)} ${VENDOR.currency}*`);
+  L.push("");
+  L.push(`*Name:* ${cust.name}`);
+  L.push(`*Phone:* ${cust.phone}`);
+  L.push(`*${fulfilment==="delivery" ? "Delivery" : "Pickup"}*${fulfilment==="delivery" && cust.address ? ": " + cust.address : ""}`);
+  if(cust.date) L.push(`*${t.plan ? "Plan start date" : "Preferred date"}:* ${cust.date}`);
+  if(cust.notes) L.push(`*Notes:* ${cust.notes}`);
+  L.push("");
+  L.push("Please confirm my order. JazakAllah!");
+  return L.join("\n");
+}
+function placeOrder(e){
+  e.preventDefault();
+  const val = id => (document.getElementById(id)?.value || "").trim();
+  const cust = { name:val("f-name"), phone:val("f-phone"),
+                 address:val("f-address"), date:val("f-date"), notes:val("f-notes") };
+  const err = document.getElementById("formErr");
+  const problems = [];
+  if(!cust.name) problems.push("your name");
+  if(!cust.phone) problems.push("your phone number");
+  if(fulfilment==="delivery" && !cust.address) problems.push("delivery address");
+  if(problems.length){
+    err.textContent = "Please add " + problems.join(", ") + " so we can confirm your order.";
+    err.style.display = "block";
+    return false;
+  }
+  const msg = buildOrderMessage(cust);
+  window.open(`https://wa.me/${VENDOR.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+  return false;
+}
+
+renderPlans(); renderMenu(); updateBar(); renderDrawer();
+</script>
+</body>
+</html>
